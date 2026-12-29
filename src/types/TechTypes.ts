@@ -32,6 +32,7 @@ const techType = {
 	Liquibase: 'Liquibase',
 	JWT: 'JWT',
 	C: 'C',
+	Cpp: 'C++',
 	WebAssembly: 'WebAssembly',
 	Emscripten: 'Emscripten',
 	Cloudflare: 'Cloudflare',
@@ -111,6 +112,7 @@ const techFamilyMap: Record<TTech, string> = {
 	[techType.PostgreSQL]: 'tech-badge-indigo',
 	[techType.Vite]: 'tech-badge-indigo',
 	[techType.C]: 'tech-badge-indigo',
+	[techType.Cpp]: 'tech-badge-indigo',
 	[techType.Emscripten]: 'tech-badge-indigo',
 	[techType.WebAssembly]: 'tech-badge-indigo',
 }
