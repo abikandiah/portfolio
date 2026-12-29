@@ -1,4 +1,4 @@
-import * as React from 'react'
+import type * as React from 'react'
 
 // A home-page section's label: small, muted and uppercase, matching the
 // write-ups' "On this page" and "Related Projects" labels, so the
