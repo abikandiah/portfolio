@@ -33,6 +33,7 @@ const techType = {
 	JWT: 'JWT',
 	C: 'C',
 	Cpp: 'C++',
+	SystemVerilog: 'SystemVerilog',
 	WebAssembly: 'WebAssembly',
 	Emscripten: 'Emscripten',
 	Cloudflare: 'Cloudflare',
@@ -105,6 +106,7 @@ const techFamilyMap: Record<TTech, string> = {
 	[techType.Selenium]: 'tech-badge-green',
 	[techType.Caddy]: 'tech-badge-green',
 	[techType.IndexedDB]: 'tech-badge-green',
+	[techType.SystemVerilog]: 'tech-badge-green',
 
 	// indigo
 	[techType.ReactRouter]: 'tech-badge-indigo',

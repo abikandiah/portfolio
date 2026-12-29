@@ -6,6 +6,7 @@ endYear: 2026
 description: A C++ CAD tool that maps the memories a circuit asks for onto the physical RAMs available in an FPGA.
 tech: [Cpp]
 role: Solo
+related: [image-convolution-engine]
 draft: true
 ---
 
