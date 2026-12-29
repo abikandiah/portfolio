@@ -1,8 +1,17 @@
 {
 	"name": "Portfolio",
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-	"features": {
-		"ghcr.io/devcontainers/features/git:1": {}
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-22-bookworm",
+	// Claude's memory, history and login, in a volume only this project uses.
+	"mounts": [
+		"source=claude-config-${devcontainerId},target=/home/node/.claude,type=volume"
+	],
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/node/.claude"
+	},
+	// Keep the host's SSH keys out of the container: VS Code always forwards the
+	// agent, so hide it here and delete its socket below. Push from the host.
+	"remoteEnv": {
+		"SSH_AUTH_SOCK": ""
 	},
 	"forwardPorts": [3000],
 	"portsAttributes": {
@@ -11,7 +20,8 @@
 			"onAutoForward": "notify"
 		}
 	},
-	"postCreateCommand": "npm ci && curl -fsSL https://claude.ai/install.sh | bash",
+	"postCreateCommand": "rm -f /tmp/vscode-ssh-auth-*.sock && sudo chown node:node /home/node/.claude && npm ci && curl -fsSL https://claude.ai/install.sh | bash",
+	"postAttachCommand": "rm -f /tmp/vscode-ssh-auth-*.sock",
 	"customizations": {
 		"vscode": {
 			"extensions": [
