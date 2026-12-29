@@ -13,7 +13,7 @@ Source: private, supplied as a local archive.
 5. **Most proud of?** "Nothing in particular, just convolution engine on an FPGA with block IPs DSP, BRAMs."
 6. **Numbers?** None needed, just like the FPGA RAM Mapper.
 7. **Live link?** None.
-8. **Write-up, case study, or both?** Both, similar to the FPGA RAM Mapper.
+8. **Write-up, case study, or both?** Write-up only, like the FPGA RAM Mapper.
 9. **Anything to leave out?** Same as the FPGA RAM Mapper: all school details, apart from saying it was a school project. Don't name the chip family or the supporting tools.
 10. **Related projects?** FPGA RAM Mapper, linked in both directions. Treat the two pages very similarly.
 
@@ -31,4 +31,7 @@ Source: private, supplied as a local archive.
 ## Direction
 
 - Keep the page short and modest: a learning project, not a showcase.
+- Call the supported filters "symmetric filters". The part that does the arithmetic is the "Convolution Core"; "engine" means the whole circuit.
+- Images are padded before they reach the engine; it expects padded input.
+- No case study: it was a 1–2 week school project, so one plain sentence in the Overview covers it.
 - The path of a pixel through the engine (window, multiply, sum) is the centre of the page.

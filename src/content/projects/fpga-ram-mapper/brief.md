@@ -13,7 +13,7 @@ Source: private, supplied as a local archive.
 5. **Most proud of?** "Nothing in particular."
 6. **Numbers?** None. "Just want a simple modest description, no need for numbers."
 7. **Live link?** None.
-8. **Write-up, case study, or both?** Both. The case study is about it being a school project for learning.
+8. **Write-up, case study, or both?** Write-up only.
 9. **Anything to leave out?** All school details. The only mention allowed is that it was a school project while learning about FPGA architecture. Focus on the project, the implementation, the C++ and the technical ideas.
 10. **Related projects?** None.
 
@@ -30,4 +30,6 @@ Source: private, supplied as a local archive.
 ## Direction
 
 - Keep the page short and modest: a learning project, not a showcase.
-- The mapping process (candidates, tiling, pricing against free resources) is the centre of the page.
+- Don't describe the mapping algorithm step by step. Keep the design sections short: the RAM types, tiling, and tracking what the circuit has free.
+- Frame it as an exploration of how FPGA CAD tools work, from the RAM mapping side.
+- No case study: it was a 1–2 week school project, so one plain sentence in the Overview covers it.
