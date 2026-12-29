@@ -2,7 +2,7 @@
 name: '@abumble/design-system'
 type: Personal
 startYear: 2025
-endYear: present
+endYear: 2026
 description: A shared component and theme library for personal web projects, built on shadcn/ui and Tailwind CSS and published to npm.
 tech: [TypeScript, React, TailwindCSS, Vite]
 related: [web-portfolio, propmange]

@@ -7,8 +7,8 @@ Source: https://github.com/abikandiah/design-system
 ## Part 1
 
 1. **Work or Personal?** Personal. Name: the exact package name, `@abumble/design-system`.
-2. **When?** 2025 – present. It's ongoing forever in a way, since it'll be the basis for
-   all my websites.
+2. **When?** 2025 – 2026. Not currently being worked on; last updated a few months before
+   December 2026. It's still the basis for all my websites.
 3. **Problem / for whom?** It is a shared component and theme library for my own projects.
    It does not have a wider audience; it is mainly for me, only for me. It is published on
    npm so that I could add it as a dependency in my other projects rather than having it as
