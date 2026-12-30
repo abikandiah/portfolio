@@ -40,4 +40,5 @@ Revised after the first version. Where this differs from Part 2, this wins.
 - One number is allowed: a clock speed of about 990 MHz, rounded, for a single engine in timing analysis.
 - "Engine" means the whole circuit.
 - Say it was a school project to explore how FPGAs implement convolution. Don't mention that it was short.
+- Badges: SystemVerilog, FPGA and Quartus. Quartus is named only as a badge, not in the text.
 - No case study.

@@ -39,4 +39,5 @@ Revised after the first version. Where this differs from Part 2, this wins.
 - Left out: placing the most expensive memories first, and reusing padding blocks as LUTRAM.
 - The aim is to use as little FPGA area as possible.
 - Say it was a school project to explore how FPGA CAD tools work. Don't mention that it was short.
+- Badges: C++, CMake and FPGA.
 - No case study.

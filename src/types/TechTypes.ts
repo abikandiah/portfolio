@@ -33,7 +33,10 @@ const techType = {
 	JWT: 'JWT',
 	C: 'C',
 	Cpp: 'C++',
+	CMake: 'CMake',
 	SystemVerilog: 'SystemVerilog',
+	FPGA: 'FPGA',
+	Quartus: 'Quartus',
 	WebAssembly: 'WebAssembly',
 	Emscripten: 'Emscripten',
 	Cloudflare: 'Cloudflare',
@@ -107,6 +110,8 @@ const techFamilyMap: Record<TTech, string> = {
 	[techType.Caddy]: 'tech-badge-green',
 	[techType.IndexedDB]: 'tech-badge-green',
 	[techType.SystemVerilog]: 'tech-badge-green',
+	[techType.FPGA]: 'tech-badge-green',
+	[techType.Quartus]: 'tech-badge-green',
 
 	// indigo
 	[techType.ReactRouter]: 'tech-badge-indigo',
@@ -115,6 +120,7 @@ const techFamilyMap: Record<TTech, string> = {
 	[techType.Vite]: 'tech-badge-indigo',
 	[techType.C]: 'tech-badge-indigo',
 	[techType.Cpp]: 'tech-badge-indigo',
+	[techType.CMake]: 'tech-badge-indigo',
 	[techType.Emscripten]: 'tech-badge-indigo',
 	[techType.WebAssembly]: 'tech-badge-indigo',
 }

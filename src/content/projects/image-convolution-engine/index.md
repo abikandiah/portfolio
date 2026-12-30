@@ -4,7 +4,7 @@ type: Personal
 startYear: 2026
 endYear: 2026
 description: A pipelined SystemVerilog circuit that applies filters to a stream of image pixels on an FPGA.
-tech: [SystemVerilog]
+tech: [SystemVerilog, FPGA, Quartus]
 related: [fpga-ram-mapper]
 ---
 
