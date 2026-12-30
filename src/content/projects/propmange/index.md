@@ -11,10 +11,10 @@ tech:
     React,
     TypeScript,
     PostgreSQL,
+    Liquibase,
     Docker,
     Cloudflare,
-    Caddy,
-    Logto,
+    ReverseProxy,
     OIDC,
     IndexedDB,
   ]

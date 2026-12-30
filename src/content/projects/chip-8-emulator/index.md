@@ -4,7 +4,7 @@ type: Personal
 startYear: 2026
 endYear: 2026
 description: An emulator for the CHIP-8 virtual machine, written in C and playable in the terminal or in the browser through WebAssembly.
-tech: [C, WebAssembly, Emscripten, JavaScript, HTML, CSS]
+tech: [C, WebAssembly, JavaScript, HTML, CSS]
 url: https://chip8.akandiah.ca
 ---
 
@@ -49,4 +49,4 @@ Drawing is the most CHIP-8-specific instruction. Sprites are combined with the s
 
 The terminal frontend draws each pixel as a pair of block characters and redraws the whole display in place, so it updates without scrolling. It reads key presses as they happen, without waiting for Enter, mapping a 4×4 block of the keyboard onto CHIP-8's 16-key hexadecimal keypad.
 
-The browser frontend compiles the same core to WebAssembly with Emscripten. A web page can't pause between individual instructions the way a native program can, so it works in display frames instead: 60 times a second, it executes a batch of instructions and ticks the timers once. The page draws the display to a scaled canvas and offers a few bundled games, uploading a custom ROM, and pause and reset controls.
+The browser frontend compiles the same core to WebAssembly. A web page can't pause between individual instructions the way a native program can, so it works in display frames instead: 60 times a second, it executes a batch of instructions and ticks the timers once. The page draws the display to a scaled canvas and offers a few bundled games, uploading a custom ROM, and pause and reset controls.

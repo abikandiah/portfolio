@@ -30,7 +30,6 @@ const techType = {
 	Vite: 'Vite',
 	SpringBoot: 'Spring Boot',
 	Liquibase: 'Liquibase',
-	JWT: 'JWT',
 	C: 'C',
 	Cpp: 'C++',
 	CMake: 'CMake',
@@ -38,10 +37,8 @@ const techType = {
 	FPGA: 'FPGA',
 	Quartus: 'Quartus',
 	WebAssembly: 'WebAssembly',
-	Emscripten: 'Emscripten',
 	Cloudflare: 'Cloudflare',
-	Caddy: 'Caddy',
-	Logto: 'Logto',
+	ReverseProxy: 'Reverse Proxy',
 	IndexedDB: 'IndexedDB',
 } as const
 
@@ -80,9 +77,7 @@ const techFamilyMap: Record<TTech, string> = {
 	// purple
 	[techType.ReactRedux]: 'tech-badge-purple',
 	[techType.OIDC]: 'tech-badge-purple',
-	[techType.JWT]: 'tech-badge-purple',
 	[techType.LDAP]: 'tech-badge-purple',
-	[techType.Logto]: 'tech-badge-purple',
 
 	// cyan
 	[techType.React]: 'tech-badge-cyan',
@@ -107,7 +102,7 @@ const techFamilyMap: Record<TTech, string> = {
 	[techType.Fiddler]: 'tech-badge-green',
 	[techType.WebWorkers]: 'tech-badge-green',
 	[techType.Selenium]: 'tech-badge-green',
-	[techType.Caddy]: 'tech-badge-green',
+	[techType.ReverseProxy]: 'tech-badge-green',
 	[techType.IndexedDB]: 'tech-badge-green',
 	[techType.SystemVerilog]: 'tech-badge-green',
 	[techType.FPGA]: 'tech-badge-green',
@@ -121,7 +116,6 @@ const techFamilyMap: Record<TTech, string> = {
 	[techType.C]: 'tech-badge-indigo',
 	[techType.Cpp]: 'tech-badge-indigo',
 	[techType.CMake]: 'tech-badge-indigo',
-	[techType.Emscripten]: 'tech-badge-indigo',
 	[techType.WebAssembly]: 'tech-badge-indigo',
 }
 
