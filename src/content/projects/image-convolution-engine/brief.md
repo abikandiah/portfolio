@@ -30,8 +30,14 @@ Source: private, supplied as a local archive.
 
 ## Direction
 
-- Keep the page short and modest: a learning project, not a showcase.
-- Call the supported filters "symmetric filters". The part that does the arithmetic is the "Convolution Core"; "engine" means the whole circuit.
-- Images are padded before they reach the engine; it expects padded input.
-- No case study: it was a 1–2 week school project, so one plain sentence in the Overview covers it.
-- The path of a pixel through the engine (window, multiply, sum) is the centre of the page.
+Revised after the first version. Where this differs from Part 2, this wins.
+
+- Keep the page short and modest: a learning project, not a showcase. Match the FPGA RAM Mapper page in depth and structure.
+- Stay high level. Describe the core idea (a stream of pixels in, a filtered image out), not each module or pipeline stage.
+- Give some technical detail on what the engine accepts: pixel format, image size, padding and the filter.
+- Keep the four decisions from Part 2, in a sentence or two each.
+- Left out: the filter window as its own part, the step-by-step calculation, and how the window behaves when it wraps to a new row.
+- One number is allowed: a clock speed of about 990 MHz, rounded, for a single engine in timing analysis.
+- "Engine" means the whole circuit.
+- Say it was a school project to explore how FPGAs implement convolution. Don't mention that it was short.
+- No case study.
