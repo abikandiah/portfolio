@@ -10,37 +10,33 @@ related: [image-convolution-engine]
 
 ## Overview
 
-Hardware designers describe memories in whatever shape their circuit needs, but an **FPGA** (Field-Programmable Gate Array) only contains a few fixed kinds of RAM. Somewhere between the two, a CAD (Computer-Aided Design) tool has to decide which physical RAMs will implement each memory. This is a small C++ tool for that step, built as a short school project to learn how FPGA CAD tools work.
+Hardware designers describe memories in whatever shape their circuit needs, but an **FPGA** (Field-Programmable Gate Array) only contains a few fixed kinds of RAM. A CAD (Computer-Aided Design) tool has to decide which of them will implement each memory. This is a C++ tool for that step, built as a school project to explore how FPGA CAD tools work.
 
-For each circuit, the mapper reads the memories it needs and the amount of logic it uses, then writes out a mapping for every memory. Its aim is to fit each circuit on the smallest chip possible. The design comes down to four concepts:
+The tool takes the **logical RAMs** a circuit asks for and maps each one to the **physical RAMs** on the chip, aiming to use as little FPGA area as possible.
+
+### Logical RAMs
+
+A logical RAM is described by its depth (the number of words), its width (the bits in each word) and its ports:
 
 :::terms
 
-- **Logical RAM**: A memory the circuit asks for, described by its depth, its width and how it is read and written.
-- **Physical RAM**: A type of memory the chip provides, with a fixed capacity and a limited set of shapes.
-- **Circuit**: The running record of which resources are in use and which are still free.
-- **Mapper**: Decides which physical RAMs will implement each logical RAM.
+- **ROM**: Read-only.
+- **Single-port**: One port, shared by reads and writes.
+- **Simple dual-port**: One port for reads and another for writes.
+- **True dual-port**: Two independent ports, each able to read or write.
 
 :::
 
-### Logical and Physical RAMs
+### Physical RAMs
 
-A logical RAM can be any size. Its access mode also matters: some memories are only read, some share one port for reads and writes, and some need two independent ports.
+The chip provides two kinds of physical RAM: **block RAM** and **LUTRAM**. Each has a fixed capacity and a set of supported widths, and the width chosen determines the depth. For example, a block RAM that stores 2,048 words of 8 bits could instead store 1,024 words of 16 bits. LUTRAM is much smaller and suits small, shallow memories. Block RAM supports every port type, while LUTRAM supports all but true dual-port.
 
-The chip offers two kinds of physical RAM to build it from. **Block RAMs** are dedicated memories, and each can trade depth for width, storing many narrow words or fewer wide ones. **LUTRAM** is made by converting the chip's general-purpose logic blocks, whose lookup tables (LUTs) can also hold data. It suits small memories, but every block it takes is one the circuit can't use for logic, and it can't provide two fully independent ports.
+### Mapping
 
-The available RAM types are configuration rather than part of the algorithm. The tool has a commercial-style FPGA architecture built in as a preset, and other combinations can be described when it is run.
+When a logical RAM doesn't fit in one physical RAM, several are combined: side by side for more width, or stacked for more depth. Stacking needs extra logic to select between them, which counts towards the area.
 
-### Tiling
+The tool compares the options for each logical RAM and picks the one that adds the least area while wasting little capacity. It also tracks what the circuit has already used, since a RAM that would otherwise sit idle on the chip costs nothing extra.
 
-A logical RAM rarely fits a single physical RAM, so several are often tiled together. Placing them side by side needs no extra logic, while stacking them for depth needs a decoder to select the right RAM on a write and multiplexers to select the right output on a read. That logic takes up space too, so it counts towards the cost of each layout.
+### Supported Architectures
 
-### Choosing a Mapping
-
-The mapper compares the ways each logical RAM could be built and picks the one that adds the least to the circuit. The comparison also accounts for wasted capacity, so a small memory is discouraged from occupying a large, mostly empty RAM.
-
-### Tracking Circuit Resources
-
-Physical RAMs are spread across an FPGA in fixed ratios to its logic blocks, so a chip large enough for a circuit's logic already comes with a certain number of RAMs. Using one of those adds nothing to the size of the chip. Once they run out, another RAM means a larger chip, along with all the logic blocks that come with it. The same mapping can therefore be free at one point and expensive at another, so the mapper weighs each choice against what the circuit has free at that moment.
-
-The logic blocks added this way are only there to satisfy the ratio and have no work of their own. The mapper keeps track of them and offers them to later memories as LUTRAM, putting space that would otherwise be wasted to use.
+The physical RAMs aren't fixed in the tool. An architecture can combine LUTRAM with any number of block RAM types, each defined by its capacity, maximum width and how often it appears on the chip. One might pair LUTRAM with a small and a large block RAM, while another has only a single block RAM type.

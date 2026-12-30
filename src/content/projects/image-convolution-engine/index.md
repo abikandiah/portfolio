@@ -10,7 +10,7 @@ related: [fpga-ram-mapper]
 
 ## Overview
 
-Blurring, sharpening and finding the edges in an image can all be done with the same operation: a **convolution**. A small grid of numbers, called a filter, slides across the image, and each output pixel is a weighted sum of the pixels underneath it. The arithmetic is simple but repeats for every pixel, which suits an **FPGA** (Field-Programmable Gate Array), where a circuit can be built for exactly that calculation. This project is one such circuit, written in SystemVerilog as a short school project to learn how FPGAs implement convolution.
+Blurring, sharpening and finding the edges in an image can all be done with the same operation: a **convolution**. A small grid of numbers, called a filter, slides across the image, and each output pixel is a weighted sum of the pixels underneath it. The arithmetic is simple but repeats for every pixel, which suits an **FPGA** (Field-Programmable Gate Array), where a circuit can be built for exactly that calculation. This project is one such circuit, written in SystemVerilog as a school project to explore how FPGAs implement convolution.
 
 The engine applies symmetric 3×3 filters to a grayscale image. Pixels are streamed in one at a time, row by row, and the filtered pixels are streamed out in the same order. The design is split into three parts:
 
@@ -56,7 +56,7 @@ Once a window is ready, the convolution core turns it into an output pixel:
 
 :::
 
-The first step is why the engine is designed for **symmetric filters**. Their left and right columns match, so the pixels on either side can be added first and multiplied once. This reduces the nine multiplications of a 3×3 filter to six.
+The first step relies on the filters being **symmetric**: their left and right columns match, so the pixels on either side can be added first and multiplied once. This reduces the nine multiplications of a 3×3 filter to six.
 
 The multiplications run on the FPGA's **DSP** (Digital Signal Processing) blocks, which are dedicated arithmetic hardware. These blocks can also do the additions, but doing both in one step takes longer, which slows the clock. Leaving them to only multiply, and giving the additions their own steps outside, uses a little more logic but lets the whole circuit run faster.
 

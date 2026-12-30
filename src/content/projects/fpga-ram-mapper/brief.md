@@ -29,7 +29,14 @@ Source: private, supplied as a local archive.
 
 ## Direction
 
+Revised after the first version. Where this differs from Part 2, this wins.
+
 - Keep the page short and modest: a learning project, not a showcase.
-- Don't describe the mapping algorithm step by step. Keep the design sections short: the RAM types, tiling, and tracking what the circuit has free.
-- Frame it as an exploration of how FPGA CAD tools work, from the RAM mapping side.
-- No case study: it was a 1–2 week school project, so one plain sentence in the Overview covers it.
+- Stay high level. Describe the core idea (logical RAMs mapped to physical RAMs), not the tool's internal design or its algorithm step by step.
+- Give some technical detail on the memories: ports, widths and depth.
+- Mention block RAM and LUTRAM without explaining how LUTRAM works.
+- Cover the configurable FPGA RAM architectures in a few sentences, with an example in words. Any sizes on the page are illustrative, not the preset's.
+- Left out: placing the most expensive memories first, and reusing padding blocks as LUTRAM.
+- The aim is to use as little FPGA area as possible.
+- Say it was a school project to explore how FPGA CAD tools work. Don't mention that it was short.
+- No case study.
